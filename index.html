@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador de PDF - Responsive</title>
+    <style>
+        body {
+            /* Elimina márgenes y paddings por defecto */
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* Evita barras de desplazamiento externas si no son necesarias */
+            background-color: #f0f0f0; /* Color de fondo sutil */
+        }
+
+        .pdf-container {
+            /* Contenedor que ayuda a gestionar el tamaño */
+            position: absolute; /* Ocupa todo el espacio de la ventana */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .pdf-container iframe {
+            /* Estilos del iframe para ser responsive */
+            width: 100%; /* Ocupa el 100% del ancho del contenedor */
+            height: 100%; /* Ocupa el 100% del alto del contenedor */
+            border: none; /* Elimina el borde por defecto del iframe */
+            /* Se mantiene el atributo allow="autoplay" aunque es menos relevante para un PDF,
+               pero se respeta la inclusión en el código original. */
+        }
+
+        /* Opcional: Media Query para dispositivos muy pequeños si se necesitara un ajuste fino
+           (aunque el 100% ya es muy efectivo) */
+        @media (max-width: 600px) {
+            /* Aquí podrías añadir ajustes específicos para móviles si el PDF no se renderiza
+               correctamente por defecto, pero generalmente no es necesario. */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pdf-container">
+        <iframe
+            src="https://drive.google.com/file/d/1NiTiqT-ZPO8D4WNQnWncuvA2R6tK6uur/preview"
+            allow="autoplay"
+        ></iframe>
+    </div>
+
+</body>
+</html>
